@@ -206,12 +206,12 @@ class Core
         $this->safeDbQuery(function () use ($table_name, $charset_collate) {
             if ($this->wpdb->get_var("SHOW TABLES LIKE '{$table_name}'") != $table_name) {
                 $sql = "CREATE TABLE $table_name (
-                ID int(12) NOT NULL AUTO_INCREMENT,
+                ID bigint(20) NOT NULL AUTO_INCREMENT,
                 `hook` text NOT NULL,
-                `timestamp` int(12) NOT NULL,
+                `timestamp` bigint(20) NOT NULL,
                 `schedule` text,
                 `args` text,
-                `interval` int(12),
+                `interval` bigint(20),
                 `argkey` text,
                 PRIMARY KEY  (ID)
                 )    $charset_collate;";
